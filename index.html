@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEVGEM · DevFest 2026 Brasília</title>
+  <style>
+    :root {
+      --blue: #4285f4; --green: #34a853; --red: #ea4335; --yellow: #fbbc04;
+      --off: #f0f0f0; --black: #1e1e1e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Google Sans", Roboto, Arial, sans-serif;
+      background: var(--off); color: var(--black);
+      min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    }
+    .card {
+      background: #fff; border: 2px solid var(--black); border-radius: 24px;
+      padding: 40px; max-width: 640px; width: 100%;
+    }
+    .dots { display: flex; gap: 8px; margin-bottom: 24px; }
+    .dots span { width: 16px; height: 16px; border-radius: 50%; }
+    h1 { font-size: 2rem; margin-bottom: 8px; }
+    .sub { font-family: "Roboto Mono", monospace; font-weight: 300; margin-bottom: 24px; }
+    .badge {
+      display: inline-block; background: var(--green); color: #fff;
+      padding: 6px 14px; border-radius: 999px; font-weight: 700;
+    }
+    footer { margin-top: 24px; font-size: .85rem; color: #555; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="dots">
+      <span style="background:var(--blue)"></span>
+      <span style="background:var(--red)"></span>
+      <span style="background:var(--yellow)"></span>
+      <span style="background:var(--green)"></span>
+    </div>
+    <h1>Olá, DevFest Brasília! 🚀</h1>
+    <p class="sub">Este site está rodando no Google Cloud Run</p>
+    <!-- Altere a linha abaixo ao vivo para mostrar uma nova revisão -->
+    <p class="badge" id="versao">Versão 1 · deploy manual</p>
+    <footer>
+      DEVGEM: Do Zero ao Deploy Inteligente no GCP · Mickeias Charles<br>
+      Página carregada em <span id="hora"></span>
+    </footer>
+  </main>
+  <script>
+    document.getElementById("hora").textContent =
+      new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
+  </script>
+</body>
+</html>
