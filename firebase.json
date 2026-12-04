@@ -5,6 +5,10 @@
       "firebase.json",
       "GEMINI.md",
       "Dockerfile",
+      "README.md",
+      "SITE/**",
+      ".github/**",
+      "*.pdf",
       "**/.*",
       "**/node_modules/**"
     ]
