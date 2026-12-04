@@ -15,7 +15,9 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; }
+::-webkit-scrollbar { width: 0; height: 0; display: none; }
+::selection { background: transparent; color: inherit; }
 
 body {
   font-family: var(--font-body);
@@ -156,7 +158,7 @@ section[id] { scroll-margin-top: 90px; }
   font-family: var(--font-mono); font-weight: 700; margin-bottom: 14px;
 }
 
-.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
 
 .tool-badges { display: flex; flex-wrap: wrap; gap: 8px; }
 .tool-badges span {
@@ -188,7 +190,7 @@ code {
 .salary span { font-family: var(--font-mono); font-size: .75rem; }
 
 /* ---------- Materiais ---------- */
-.materials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.materials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 20px; }
 .mat-card { text-decoration: none; color: var(--black); display: block; }
 .mat-icon {
   display: inline-grid; place-items: center;
@@ -198,6 +200,7 @@ code {
 .mat-go {
   display: inline-block; margin-top: 12px;
   font-family: var(--font-mono); font-size: .78rem; font-weight: 700; color: var(--blue);
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Comandos & prompts ---------- */
@@ -206,19 +209,20 @@ code {
   display: flex; align-items: baseline; gap: 14px;
 }
 .cmd-hint { font-family: var(--font-mono); font-size: .72rem; color: #5f6368; font-weight: 400; }
-.cmds { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+.cmds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 16px; }
 .cmd-card {
   background: var(--black); border: 2px solid var(--black); border-radius: 16px;
   box-shadow: var(--shadow); overflow: hidden;
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .cmd-card:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--black); }
-.cmd-head {
-  display: flex; justify-content: space-between; align-items: center;
+.cmd-bar {
+  display: flex; align-items: center; gap: 7px;
   padding: 10px 14px; border-bottom: 1px solid #333;
 }
-.cmd-head span { color: #9aa0a6; font-family: var(--font-mono); font-size: .72rem; font-weight: 700; }
+.cmd-label { margin-left: 8px; color: #9aa0a6; font-family: var(--font-mono); font-size: .72rem; font-weight: 700; }
 .copy-btn {
+  margin-left: auto;
   font-family: var(--font-mono); font-size: .72rem; font-weight: 700;
   background: var(--yellow); color: var(--black);
   border: 2px solid var(--black); border-radius: 999px;
@@ -227,15 +231,26 @@ code {
 }
 .copy-btn:hover { background: var(--cyan); }
 .copy-btn.copied { background: var(--green); color: #fff; }
-.cmd-card pre {
-  padding: 16px; overflow-x: auto;
-  font-family: var(--font-mono); font-size: .8rem; line-height: 1.8;
-  color: #8ab4f8; white-space: pre;
+.cmd-body {
+  padding: 16px; overflow-x: auto; margin: 0;
+  font-family: var(--font-mono); font-size: .8rem; line-height: 1.85;
+  color: #e8eaed; white-space: pre;
 }
-.prompt-card { background: #fff; }
-.prompt-card .cmd-head { border-bottom: 1px solid #e8eaed; }
-.prompt-card .cmd-head span { color: #5f6368; }
-.prompt-card pre { color: #3c4043; white-space: pre-wrap; }
+.cmd-body .cur {
+  display: inline-block; width: 8px; height: 1.05em;
+  background: #e8eaed; vertical-align: text-bottom;
+  animation: blink 1s steps(1) infinite;
+}
+.tk-p { color: #81c995; font-weight: 700; }
+.tk-c { color: #8ab4f8; }
+.tk-s { color: #fdd663; }
+.tk-f { color: #f28b82; }
+.tk-o { color: #80868b; }
+.tk-ok { color: #81c995; }
+.tk-y { color: #fdd663; font-weight: 700; }
+.tk-ph { color: var(--yellow); font-weight: 700; }
+.prompt-card { grid-column: 1 / -1; }
+.prompt-body { white-space: pre-wrap; color: #e8eaed; }
 
 /* ---------- Galeria ---------- */
 .gallery-grid {
@@ -350,4 +365,10 @@ code {
   .photo-slot.span-2 { grid-column: span 1; }
   .salary { text-align: left; }
   .hero { padding-top: 48px; }
+  .cmd-body { font-size: .7rem; }
+  .cmd-label { font-size: .62rem; }
+  .terminal-body { font-size: .72rem; }
+  .btn { padding: 10px 16px; font-size: .85rem; }
+  .card { padding: 22px; }
+  .section { padding: 48px 16px; }
 }

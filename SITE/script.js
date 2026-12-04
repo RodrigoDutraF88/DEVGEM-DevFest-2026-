@@ -47,7 +47,8 @@ document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 document.querySelectorAll(".copy-btn").forEach(btn => {
   btn.addEventListener("click", async e => {
     e.stopPropagation();
-    const text = btn.closest(".cmd-card").querySelector("code").innerText;
+    const src = btn.closest(".cmd-card").querySelector(".copy-src");
+    const text = src ? src.textContent.trim() : btn.closest(".cmd-card").querySelector("pre").innerText;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
