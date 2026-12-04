@@ -175,54 +175,170 @@
           <p>Canvas de orquestração de agentes de IA</p>
           <span class="mat-go">themaestri.app →</span>
         </a>
-        <a class="card mat-card reveal" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener">
-          <span class="mat-icon" style="background:var(--pink); border:2px solid var(--black)">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1A1A1A" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
-          </span>
-          <h3>Gemini CLI</h3>
-          <p>O agente de terminal do Google</p>
-          <span class="mat-go">github.com/google-gemini →</span>
-        </a>
       </div>
 
       <h3 class="cmd-title reveal">Comandos &amp; prompts <span class="cmd-hint">clique em copiar</span></h3>
       <div class="cmds">
         <div class="cmd-card reveal">
-          <div class="cmd-head"><span>Clonar o repositório</span><button class="copy-btn">copiar</button></div>
-          <pre><code>git clone https://github.com/mickeiascharles/DEVGEM
-cd DEVGEM</code></pre>
+          <div class="cmd-bar">
+            <span class="t-dot" style="background:#EA4335"></span>
+            <span class="t-dot" style="background:#FBBC04"></span>
+            <span class="t-dot" style="background:#34A853"></span>
+            <span class="cmd-label">~/devgem — clone</span>
+            <button class="copy-btn">copiar</button>
+          </div>
+          <pre class="cmd-body"><span class="tk-p">$</span> <span class="tk-c">git clone</span> <span class="tk-s">https://github.com/mickeiascharles/DEVGEM</span>
+<span class="tk-o">Cloning into 'DEVGEM'... done.</span>
+<span class="tk-p">$</span> <span class="tk-c">cd</span> DEVGEM
+<span class="tk-p">$</span> <span class="cur"></span></pre>
+          <span class="copy-src" hidden>git clone https://github.com/mickeiascharles/DEVGEM
+cd DEVGEM</span>
         </div>
+
         <div class="cmd-card reveal">
-          <div class="cmd-head"><span>Antigravity — instalar e abrir</span><button class="copy-btn">copiar</button></div>
-          <pre><code>curl -fsSL https://antigravity.google/cli/install.sh | bash
-agy</code></pre>
+          <div class="cmd-bar">
+            <span class="t-dot" style="background:#EA4335"></span>
+            <span class="t-dot" style="background:#FBBC04"></span>
+            <span class="t-dot" style="background:#34A853"></span>
+            <span class="cmd-label">~/tools — antigravity</span>
+            <button class="copy-btn">copiar</button>
+          </div>
+          <pre class="cmd-body"><span class="tk-p">$</span> <span class="tk-c">curl -fsSL</span> <span class="tk-s">https://antigravity.google/cli/install.sh</span> <span class="tk-f">|</span> <span class="tk-c">bash</span>
+<span class="tk-ok">✓ agy instalado</span>
+<span class="tk-p">$</span> <span class="tk-c">agy</span>
+<span class="tk-p">$</span> <span class="cur"></span></pre>
+          <span class="copy-src" hidden>curl -fsSL https://antigravity.google/cli/install.sh | bash
+agy</span>
         </div>
+
         <div class="cmd-card reveal">
-          <div class="cmd-head"><span>Claude Code — instalar e abrir</span><button class="copy-btn">copiar</button></div>
-          <pre><code>npm install -g @anthropic-ai/claude-code
-claude</code></pre>
+          <div class="cmd-bar">
+            <span class="t-dot" style="background:#EA4335"></span>
+            <span class="t-dot" style="background:#FBBC04"></span>
+            <span class="t-dot" style="background:#34A853"></span>
+            <span class="cmd-label">~/tools — claude</span>
+            <button class="copy-btn">copiar</button>
+          </div>
+          <pre class="cmd-body"><span class="tk-p">$</span> <span class="tk-c">npm install -g</span> <span class="tk-s">@anthropic-ai/claude-code</span>
+<span class="tk-ok">✓ claude-code instalado</span>
+<span class="tk-p">$</span> <span class="tk-c">claude</span>
+<span class="tk-p">$</span> <span class="cur"></span></pre>
+          <span class="copy-src" hidden>npm install -g @anthropic-ai/claude-code
+claude</span>
         </div>
+
         <div class="cmd-card reveal">
-          <div class="cmd-head"><span>Codex — instalar e abrir</span><button class="copy-btn">copiar</button></div>
-          <pre><code>npm install -g @openai/codex
-codex</code></pre>
+          <div class="cmd-bar">
+            <span class="t-dot" style="background:#EA4335"></span>
+            <span class="t-dot" style="background:#FBBC04"></span>
+            <span class="t-dot" style="background:#34A853"></span>
+            <span class="cmd-label">~/tools — codex</span>
+            <button class="copy-btn">copiar</button>
+          </div>
+          <pre class="cmd-body"><span class="tk-p">$</span> <span class="tk-c">npm install -g</span> <span class="tk-s">@openai/codex</span>
+<span class="tk-ok">✓ codex instalado</span>
+<span class="tk-p">$</span> <span class="tk-c">codex</span>
+<span class="tk-p">$</span> <span class="cur"></span></pre>
+          <span class="copy-src" hidden>npm install -g @openai/codex
+codex</span>
         </div>
+
         <div class="cmd-card reveal">
-          <div class="cmd-head"><span>Devin — instalar e abrir</span><button class="copy-btn">copiar</button></div>
-          <pre><code>npm install -g devin
-devin</code></pre>
+          <div class="cmd-bar">
+            <span class="t-dot" style="background:#EA4335"></span>
+            <span class="t-dot" style="background:#FBBC04"></span>
+            <span class="t-dot" style="background:#34A853"></span>
+            <span class="cmd-label">~/tools — devin</span>
+            <button class="copy-btn">copiar</button>
+          </div>
+          <pre class="cmd-body"><span class="tk-p">$</span> <span class="tk-c">npm install -g</span> <span class="tk-s">devin</span>
+<span class="tk-ok">✓ devin instalado</span>
+<span class="tk-p">$</span> <span class="tk-c">devin</span>
+<span class="tk-p">$</span> <span class="cur"></span></pre>
+          <span class="copy-src" hidden>npm install -g devin
+devin</span>
         </div>
+
         <div class="cmd-card reveal">
-          <div class="cmd-head"><span>Primeiro deploy — Firebase</span><button class="copy-btn">copiar</button></div>
-          <pre><code>firebase deploy --only hosting --project SEU_ID_DO_PROJETO</code></pre>
+          <div class="cmd-bar">
+            <span class="t-dot" style="background:#EA4335"></span>
+            <span class="t-dot" style="background:#FBBC04"></span>
+            <span class="t-dot" style="background:#34A853"></span>
+            <span class="cmd-label">~/tools — deepseek</span>
+            <button class="copy-btn">copiar</button>
+          </div>
+          <pre class="cmd-body"><span class="tk-p">$</span> <span class="tk-c">npm install -g</span> <span class="tk-s">@deepseek-ai/dsh</span>
+<span class="tk-ok">✓ dsh instalado</span>
+<span class="tk-p">$</span> <span class="tk-c">dsh</span>
+<span class="tk-p">$</span> <span class="cur"></span></pre>
+          <span class="copy-src" hidden>npm install -g @deepseek-ai/dsh
+dsh</span>
         </div>
+
+        <div class="cmd-card reveal">
+          <div class="cmd-bar">
+            <span class="t-dot" style="background:#EA4335"></span>
+            <span class="t-dot" style="background:#FBBC04"></span>
+            <span class="t-dot" style="background:#34A853"></span>
+            <span class="cmd-label">~/tools — grok</span>
+            <button class="copy-btn">copiar</button>
+          </div>
+          <pre class="cmd-body"><span class="tk-p">$</span> <span class="tk-c">npm install -g</span> <span class="tk-s">@xai-official/grok</span>
+<span class="tk-ok">✓ grok instalado</span>
+<span class="tk-p">$</span> <span class="tk-c">grok</span>
+<span class="tk-p">$</span> <span class="cur"></span></pre>
+          <span class="copy-src" hidden>npm install -g @xai-official/grok
+grok</span>
+        </div>
+
+        <div class="cmd-card reveal">
+          <div class="cmd-bar">
+            <span class="t-dot" style="background:#EA4335"></span>
+            <span class="t-dot" style="background:#FBBC04"></span>
+            <span class="t-dot" style="background:#34A853"></span>
+            <span class="cmd-label">~/devgem — primeiro deploy</span>
+            <button class="copy-btn">copiar</button>
+          </div>
+          <pre class="cmd-body"><span class="tk-p">$</span> <span class="tk-c">firebase deploy --only hosting</span> <span class="tk-f">--project</span> <span class="tk-ph">SEU_ID_DO_PROJETO</span>
+<span class="tk-ok">✔ Deploy complete!</span>
+<span class="tk-o">Hosting URL: https://SEU_ID_DO_PROJETO.web.app</span>
+<span class="tk-p">$</span> <span class="cur"></span></pre>
+          <span class="copy-src" hidden>firebase deploy --only hosting --project SEU_ID_DO_PROJETO</span>
+        </div>
+
         <div class="cmd-card prompt-card reveal">
-          <div class="cmd-head"><span>Prompt · Deployer</span><button class="copy-btn">copiar</button></div>
-          <pre><code>Leia o GEMINI.md, valide os arquivos do site e faça o deploy no Firebase Hosting. Antes de rodar cada comando, explique em uma frase o que vai fazer.</code></pre>
-        </div>
-        <div class="cmd-card prompt-card reveal">
-          <div class="cmd-head"><span>Prompt · Revisor</span><button class="copy-btn">copiar</button></div>
-          <pre><code>Revise index.html, style.css e script.js procurando erros, links quebrados e inconsistências. Reporte os achados sem alterar nenhum arquivo.</code></pre>
+          <div class="cmd-bar">
+            <span class="t-dot" style="background:#EA4335"></span>
+            <span class="t-dot" style="background:#FBBC04"></span>
+            <span class="t-dot" style="background:#34A853"></span>
+            <span class="cmd-label">~/maestri — prompt · orquestração de agentes</span>
+            <button class="copy-btn">copiar</button>
+          </div>
+          <pre class="cmd-body prompt-body"><span class="tk-y">&gt;</span> Orquestre os 3 agentes conectados neste workspace (Gerador de Prompt, Revisor e Deployer) em ordem sequencial, seguindo rigorosamente as regras de segurança e o ID do projeto definidos no arquivo GEMINI.md.
+
+<span class="tk-y">Fluxo obrigatório:</span>
+
+<span class="tk-y">1.</span> Envie para o agente <span class="tk-y">"Gerador de Prompt"</span>:
+Peça para ele ler o GEMINI.md e o index.html atual e gerar um prompt técnico curto, claro e objetivo contendo: (a) a instrução exata para o Revisor validar o firebase.json e atualizar o selo de versão do index.html para "Versão 3 · publicada por IA"; e (b) a instrução exata para o Deployer publicar o site no Firebase Hosting.
+
+<span class="tk-y">2.</span> Envie o prompt gerado para o agente <span class="tk-y">"Revisor"</span>:
+Peça para ele validar se index.html e firebase.json estão corretos, aplicar a alteração no index.html para "Versão 3 · publicada por IA" (sem quebrar o layout nem adicionar comentários) e confirmar quando os arquivos estiverem prontos para o Deployer.
+
+<span class="tk-y">3.</span> Envie a confirmação e a instrução para o agente <span class="tk-y">"Deployer"</span>:
+Peça para ele explicar brevemente o comando antes de executar, rodar o comando oficial de deploy no Firebase Hosting usando o ID do projeto do GEMINI.md (respeitando a aprovação humana no terminal) e, ao concluir, registrar na nota "Status do deploy" a Hosting URL final e um resumo de 3 linhas do que foi feito pelos 3 agentes.
+<span class="tk-y">&gt;</span> <span class="cur"></span></pre>
+          <span class="copy-src" hidden>Orquestre os 3 agentes conectados neste workspace (Gerador de Prompt, Revisor e Deployer) em ordem sequencial, seguindo rigorosamente as regras de segurança e o ID do projeto definidos no arquivo GEMINI.md.
+
+Fluxo obrigatório:
+
+1. Envie para o agente "Gerador de Prompt":
+Peça para ele ler o GEMINI.md e o index.html atual e gerar um prompt técnico curto, claro e objetivo contendo: (a) a instrução exata para o Revisor validar o firebase.json e atualizar o selo de versão do index.html para "Versão 3 · publicada por IA"; e (b) a instrução exata para o Deployer publicar o site no Firebase Hosting.
+
+2. Envie o prompt gerado para o agente "Revisor":
+Peça para ele validar se index.html e firebase.json estão corretos, aplicar a alteração no index.html para "Versão 3 · publicada por IA" (sem quebrar o layout nem adicionar comentários) e confirmar quando os arquivos estiverem prontos para o Deployer.
+
+3. Envie a confirmação e a instrução para o agente "Deployer":
+Peça para ele explicar brevemente o comando antes de executar, rodar o comando oficial de deploy no Firebase Hosting usando o ID do projeto do GEMINI.md (respeitando a aprovação humana no terminal) e, ao concluir, registrar na nota "Status do deploy" a Hosting URL final e um resumo de 3 linhas do que foi feito pelos 3 agentes.</span>
         </div>
       </div>
     </section>
