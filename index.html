@@ -3,90 +3,189 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DEVGEM · DevFest 2026 Brasília</title>
+  <title>Pronto, seu site está no ar · DEVGEM</title>
   <style>
     :root {
-      --blue: #4285f4;
-      --green: #34a853;
-      --red: #ea4335;
-      --yellow: #fbbc04;
-      --off: #f0f0f0;
-      --black: #1e1e1e;
+      --azul: #4285f4;
+      --vermelho: #ea4335;
+      --amarelo: #fbbc04;
+      --verde: #34a853;
+      --fundo: #f1f3f4;
+      --escuro: #1a1a1a;
+      --branco: #ffffff;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
       font-family: "Google Sans", Roboto, Arial, sans-serif;
-      background: var(--off);
-      color: var(--black);
+      background-color: var(--fundo);
+      background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--escuro);
       min-height: 100vh;
-      display: grid;
-      place-items: center;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 24px;
     }
-    .card {
-      background: #fff;
-      border: 2px solid var(--black);
-      border-radius: 24px;
-      padding: 40px;
-      max-width: 640px;
+
+    .janela-popout {
+      background: var(--branco);
+      border: 2px solid var(--escuro);
+      border-radius: 20px;
+      box-shadow: 8px 8px 0 var(--escuro);
+      max-width: 520px;
       width: 100%;
+      overflow: hidden;
+      animation: surgir 0.35s ease-out;
     }
-    .dots {
+
+    .barra-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 2px solid var(--escuro);
+      background: #f8f9fa;
+    }
+
+    .pontos-google {
       display: flex;
       gap: 8px;
-      margin-bottom: 24px;
     }
-    .dots span {
-      width: 16px;
-      height: 16px;
+
+    .ponto {
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
+      border: 1.5px solid var(--escuro);
     }
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 8px;
-    }
-    .sub {
+
+    .ponto-azul { background: var(--azul); }
+    .ponto-vermelho { background: var(--vermelho); }
+    .ponto-amarelo { background: var(--amarelo); }
+    .ponto-verde { background: var(--verde); }
+
+    .etiqueta-evento {
       font-family: "Roboto Mono", monospace;
-      font-weight: 300;
-      margin-bottom: 24px;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--green);
-      color: #fff;
-      padding: 6px 14px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--amarelo);
+      padding: 4px 10px;
+      border: 1.5px solid var(--escuro);
       border-radius: 999px;
+    }
+
+    .conteudo {
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .icone-sucesso {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: var(--verde);
+      border: 2px solid var(--escuro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icone-sucesso svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--branco);
+      stroke-width: 3;
+      fill: none;
+    }
+
+    .titulo {
+      font-size: 1.85rem;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .descricao {
+      font-size: 1rem;
+      color: #4b5563;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .selo-versao {
+      display: inline-block;
+      background: var(--azul);
+      color: var(--branco);
+      border: 2px solid var(--escuro);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-family: "Roboto Mono", monospace;
+      font-size: 0.85rem;
       font-weight: 700;
     }
-    footer {
-      margin-top: 24px;
-      font-size: 0.85rem;
-      color: #555;
+
+    .rodape {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    @keyframes surgir {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="dots">
-      <span style="background:var(--blue)"></span>
-      <span style="background:var(--red)"></span>
-      <span style="background:var(--yellow)"></span>
-      <span style="background:var(--green)"></span>
-    </div>
-    <h1>Olá, DevFest Brasília!</h1>
-    <p class="sub">Este site está rodando no Firebase Hosting (Google Cloud)</p>
-    <p class="badge" id="versao">Versão 1 · deploy manual</p>
-    <footer>
-      DEVGEM: Do Zero ao Deploy Inteligente no GCP · Mickeias Charles<br>
-      Página carregada em <span id="hora"></span>
-    </footer>
+  <main class="janela-popout">
+    <header class="barra-topo">
+      <div class="pontos-google">
+        <span class="ponto ponto-azul"></span>
+        <span class="ponto ponto-vermelho"></span>
+        <span class="ponto ponto-amarelo"></span>
+        <span class="ponto ponto-verde"></span>
+      </div>
+      <span class="etiqueta-evento">DEVGEM · DevFest 2026</span>
+    </header>
+
+    <section class="conteudo">
+      <div class="icone-sucesso">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <h1 class="titulo">Pronto, seu site está no ar!</h1>
+      <p class="descricao">
+        Deploy realizado com sucesso no Firebase Hosting (Google Cloud).
+      </p>
+
+      <p class="selo-versao" id="versao">Versão 1 · deploy manual</p>
+
+      <footer class="rodape">
+        Publicado em <span id="horario"></span>
+      </footer>
+    </section>
   </main>
+
   <script>
-    document.getElementById("hora").textContent =
+    document.getElementById("horario").textContent =
       new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
   </script>
 </body>
