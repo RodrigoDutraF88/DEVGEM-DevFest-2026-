@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEVGEM · Do Zero ao Deploy Inteligente no GCP · DevFest 2026 Brasília</title>
+  <meta name="description" content="Relatório oficial da oficina DEVGEM no DevFest 2026 Brasília — do deploy manual no Cloud Shell à orquestração com agentes de IA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a class="logo" href="#topo"><span class="braces">{</span> DEVGEM <span class="braces">}</span></a>
+    <span class="nav-badge">DevFest Brasília 2026</span>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#roteiro">Roteiro</a>
+      <a href="#materiais">Materiais</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#instrutor">Instrutor</a>
+    </div>
+    <a class="btn btn-nav" href="https://github.com/mickeiascharles/DEVGEM" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+  </nav>
+
+  <header class="hero" id="topo">
+    <div class="hero-inner">
+      <div class="hero-text reveal">
+        <span class="pill pill-blue">GDG Brasília • DevFest 2026 • Oficina Prática</span>
+        <h1>DEVGEM:<br>Do Zero ao Deploy<br><span class="hl">Inteligente</span> no GCP</h1>
+        <p class="hero-sub">Do deploy manual no Cloud Shell à orquestração com agentes de IA usando Maestri e Gemini CLI.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#materiais">Acessar Materiais</a>
+          <a class="btn btn-outline" href="https://github.com/mickeiascharles/DEVGEM" target="_blank" rel="noopener">Ver Repositório no GitHub</a>
+        </div>
+      </div>
+
+      <div class="hero-side reveal">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="t-dot" style="background:#EA4335"></span>
+            <span class="t-dot" style="background:#FBBC04"></span>
+            <span class="t-dot" style="background:#34A853"></span>
+            <span class="t-title">devgem — fluxo</span>
+          </div>
+          <div class="terminal-body" id="terminal"></div>
+        </div>
+        <span class="version-badge" id="versao">Versão 1 — deploy manual</span>
+      </div>
+    </div>
+    <svg class="squiggle" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 12.5 0, 25 6 T 50 6 T 75 6 T 100 6 T 125 6 T 150 6 T 175 6 T 200 6" fill="none" stroke="#FAD2CF" stroke-width="3"/></svg>
+  </header>
+
+  <main>
+
+    <section class="section" id="sobre">
+      <div class="section-head reveal">
+        <span class="asterisk" style="color:var(--blue)">*</span>
+        <h2>Sobre a oficina</h2>
+      </div>
+      <p class="lead reveal">A DEVGEM desmistifica a nuvem do Google na prática: partimos do zero absoluto, publicamos uma aplicação real na web usando GCP e Firebase, e evoluímos o fluxo com orquestração de Inteligência Artificial — agentes que trabalham juntos, com aprovação humana, do commit ao deploy.</p>
+      <div class="pillars">
+        <article class="card reveal">
+          <span class="card-tag" style="background:var(--blue)">01</span>
+          <h3>Google Cloud Platform</h3>
+          <p>Infraestrutura global do Google: criação de projetos, Free Tier, Cloud Shell no navegador e publicação no Cloud Run e Firebase Hosting.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-tag" style="background:var(--red)">02</span>
+          <h3>Orquestração &amp; IA</h3>
+          <p>Conectar ferramentas, automações e agentes — Revisor + Deployer — em um único fluxo de trabalho com aprovação humana usando Maestri.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-tag" style="background:var(--green)">03</span>
+          <h3>Ferramentas utilizadas</h3>
+          <div class="tool-badges">
+            <span>Google Cloud</span><span>Firebase Hosting</span><span>Cloud Shell</span>
+            <span>GitHub</span><span>VS Code</span><span>Docker</span>
+            <span>Maestri</span><span>Gemini CLI</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-dots" id="roteiro">
+      <div class="section-head reveal">
+        <span class="asterisk" style="color:var(--yellow)">*</span>
+        <h2>Jornada da oficina</h2>
+      </div>
+      <div class="journey">
+        <article class="card journey-card reveal">
+          <span class="pill pill-blue">Parte 1</span>
+          <h3>Deploy manual na nuvem</h3>
+          <ol class="steps-list">
+            <li><code>git clone</code> do projeto e tour pelo código</li>
+            <li>Projeto no GCP + Cloud Shell direto no navegador</li>
+            <li><code>gcloud run deploy --source .</code> — primeiro deploy ao vivo</li>
+            <li>Nova revisão editando o HTML e rodando o deploy de novo</li>
+          </ol>
+        </article>
+        <div class="journey-arrow reveal" aria-hidden="true">
+          <svg viewBox="0 0 60 24" width="60" height="24"><path d="M2 12 H48 M40 4 L50 12 L40 20" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <article class="card journey-card reveal">
+          <span class="pill pill-yellow">Parte 2</span>
+          <h3>Deploy inteligente com agentes</h3>
+          <ol class="steps-list">
+            <li>Contexto do projeto via <code>GEMINI.md</code></li>
+            <li>Maestri orquestrando agentes: Revisor + Deployer</li>
+            <li>Gemini CLI executa o pipeline com aprovação humana</li>
+            <li>Do commit ao deploy: automação ponta a ponta</li>
+          </ol>
+        </article>
+      </div>
+      <aside class="card salary-card reveal">
+        <div>
+          <h3>Mercado &amp; Carreira DevOps no Brasil</h3>
+          <p>Faixa salarial de Analista de DevOps apresentada na oficina.</p>
+        </div>
+        <div class="salary">
+          <strong>R$ 15.250 – R$ 25.500</strong>
+          <span>Fonte: Robert Half</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="materiais">
+      <div class="section-head reveal">
+        <span class="asterisk" style="color:var(--green)">*</span>
+        <h2>Materiais e links</h2>
+      </div>
+      <div class="materials-grid">
+        <a class="card mat-card reveal" href="https://github.com/mickeiascharles/DEVGEM" target="_blank" rel="noopener">
+          <span class="mat-icon" style="background:var(--black)">
+            <svg viewBox="0 0 16 16" width="22" height="22" fill="#fff"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          </span>
+          <h3>Repositório Oficial</h3>
+          <p>Código-fonte da oficina e deste site</p>
+          <span class="mat-go">github.com/mickeiascharles/DEVGEM →</span>
+        </a>
+        <a class="card mat-card reveal" href="./slide_de_apresentacao.pdf" target="_blank" rel="noopener">
+          <span class="mat-icon" style="background:var(--red)">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/></svg>
+          </span>
+          <h3>Slides da Apresentação</h3>
+          <p>Deck completo usado na sala (PDF)</p>
+          <span class="mat-go">slide_de_apresentacao.pdf →</span>
+        </a>
+        <a class="card mat-card reveal" href="https://me.developers.google.com/benefits/claim/gdg-brasilia-2" target="_blank" rel="noopener">
+          <span class="mat-icon" style="background:var(--blue)">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg>
+          </span>
+          <h3>Créditos GCP</h3>
+          <p>Resgate de créditos do GDG Brasília</p>
+          <span class="mat-go">me.developers.google.com →</span>
+        </a>
+        <a class="card mat-card reveal" href="https://drive.google.com/file/d/1OvnF95ObaaqWsHTC5j0c578nv9cWPn3Z/view" target="_blank" rel="noopener">
+          <span class="mat-icon" style="background:var(--green)">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2"><path d="M4 5h16v12H4z"/><path d="M8 9h8M8 13h5"/></svg>
+          </span>
+          <h3>Tutorial Passo a Passo</h3>
+          <p>Guia completo do que foi feito na sala</p>
+          <span class="mat-go">Google Drive →</span>
+        </a>
+        <a class="card mat-card reveal" href="https://themaestri.app" target="_blank" rel="noopener">
+          <span class="mat-icon" style="background:var(--yellow)">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1A1A1A" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8 8l3 7M16 8l-3 7M9 6h6"/></svg>
+          </span>
+          <h3>Maestri</h3>
+          <p>Canvas de orquestração de agentes de IA</p>
+          <span class="mat-go">themaestri.app →</span>
+        </a>
+        <a class="card mat-card reveal" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener">
+          <span class="mat-icon" style="background:var(--pink); border:2px solid var(--black)">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1A1A1A" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+          </span>
+          <h3>Gemini CLI</h3>
+          <p>O agente de terminal do Google</p>
+          <span class="mat-go">github.com/google-gemini →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section-dots" id="galeria">
+      <div class="section-head reveal">
+        <span class="asterisk" style="color:var(--red)">*</span>
+        <h2>Galeria de fotos</h2>
+      </div>
+      <p class="lead reveal">Registros da oficina — clique em qualquer foto para ampliar.</p>
+      <div class="gallery-grid">
+        <figure class="photo-slot span-2 reveal" data-caption="Turma mão na massa">
+          <img src="./fotos/foto1.jpg" alt="Turma mão na massa" loading="lazy">
+          <div class="photo-placeholder"><span>foto1.jpg</span></div>
+          <figcaption>Turma mão na massa</figcaption>
+        </figure>
+        <figure class="photo-slot reveal" data-caption="Primeiro deploy no ar">
+          <img src="./fotos/foto2.jpg" alt="Primeiro deploy no ar" loading="lazy">
+          <div class="photo-placeholder"><span>foto2.jpg</span></div>
+          <figcaption>Primeiro deploy no ar</figcaption>
+        </figure>
+        <figure class="photo-slot reveal" data-caption="Orquestração ao vivo no telão">
+          <img src="./fotos/foto3.jpg" alt="Orquestração ao vivo no telão" loading="lazy">
+          <div class="photo-placeholder"><span>foto3.jpg</span></div>
+          <figcaption>Orquestração ao vivo no telão</figcaption>
+        </figure>
+        <figure class="photo-slot reveal" data-caption="Cloud Shell na tela de todo mundo">
+          <img src="./fotos/foto4.jpg" alt="Cloud Shell na tela de todo mundo" loading="lazy">
+          <div class="photo-placeholder"><span>foto4.jpg</span></div>
+          <figcaption>Cloud Shell na tela de todo mundo</figcaption>
+        </figure>
+        <figure class="photo-slot span-2 reveal" data-caption="Networking GDG Brasília">
+          <img src="./fotos/foto5.jpg" alt="Networking GDG Brasília" loading="lazy">
+          <div class="photo-placeholder"><span>foto5.jpg</span></div>
+          <figcaption>Networking GDG Brasília</figcaption>
+        </figure>
+        <figure class="photo-slot reveal" data-caption="Foto oficial da turma">
+          <img src="./fotos/foto6.jpg" alt="Foto oficial da turma" loading="lazy">
+          <div class="photo-placeholder"><span>foto6.jpg</span></div>
+          <figcaption>Foto oficial da turma</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="instrutor">
+      <div class="section-head reveal">
+        <span class="asterisk" style="color:var(--blue)">*</span>
+        <h2>Quem conduziu a oficina</h2>
+      </div>
+      <div class="instructor">
+        <div class="instructor-photo reveal">
+          <img src="./fotos/mickeias.jpg" alt="Mickeias Charles" id="foto-instrutor">
+          <div class="instructor-fallback" id="fallback-instrutor"><span>mickeias.jpg</span></div>
+        </div>
+        <div class="instructor-info reveal">
+          <h3>Mickeias Charles</h3>
+          <p class="instructor-role">Arquiteto de Software e Inteligência Artificial</p>
+          <ul class="instructor-badges">
+            <li>Residente em IA na UnB pelo Instituto Eldorado</li>
+            <li>Embaixador Estudantil Google</li>
+            <li>AWS Student Builder Group</li>
+            <li>Graduando em Ciência da Computação na UCB</li>
+            <li>Pós-graduando em Machine Learning — Univ. de Tokyo (GCI)</li>
+            <li>Ex-Full-Stack na CAIXA e QA/Frontend na INFRA S.A.</li>
+          </ul>
+          <div class="social-row">
+            <a class="btn btn-social" href="https://linkedin.com/in/mickeiascharles" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-social" href="https://github.com/mickeiascharles" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-social" href="https://instagram.com/mickeiascharles" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn btn-social" href="https://mickeiascharles.com" target="_blank" rel="noopener">Portfólio</a>
+            <a class="btn btn-social" href="mailto:contatomickeias@gmail.com">E-mail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p><strong><span class="braces">{</span> DEVGEM <span class="braces">}</span></strong> — Do Zero ao Deploy Inteligente no GCP</p>
+    <p>DevFest 2026 Brasília • Google Developer Groups (GDG Brasília)</p>
+    <p class="footer-small">Apoio: CEUB • FIAP • Agenda e Vai</p>
+    <a class="btn btn-outline" href="#topo" id="btn-topo">↑ Voltar ao topo</a>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Fechar">×</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
