@@ -200,6 +200,43 @@ code {
   font-family: var(--font-mono); font-size: .78rem; font-weight: 700; color: var(--blue);
 }
 
+/* ---------- Comandos & prompts ---------- */
+.cmd-title {
+  font-family: var(--font-title); font-size: 1.2rem; margin: 40px 0 18px;
+  display: flex; align-items: baseline; gap: 14px;
+}
+.cmd-hint { font-family: var(--font-mono); font-size: .72rem; color: #5f6368; font-weight: 400; }
+.cmds { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+.cmd-card {
+  background: var(--black); border: 2px solid var(--black); border-radius: 16px;
+  box-shadow: var(--shadow); overflow: hidden;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.cmd-card:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--black); }
+.cmd-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px; border-bottom: 1px solid #333;
+}
+.cmd-head span { color: #9aa0a6; font-family: var(--font-mono); font-size: .72rem; font-weight: 700; }
+.copy-btn {
+  font-family: var(--font-mono); font-size: .72rem; font-weight: 700;
+  background: var(--yellow); color: var(--black);
+  border: 2px solid var(--black); border-radius: 999px;
+  padding: 3px 12px; cursor: pointer;
+  transition: background .15s;
+}
+.copy-btn:hover { background: var(--cyan); }
+.copy-btn.copied { background: var(--green); color: #fff; }
+.cmd-card pre {
+  padding: 16px; overflow-x: auto;
+  font-family: var(--font-mono); font-size: .8rem; line-height: 1.8;
+  color: #8ab4f8; white-space: pre;
+}
+.prompt-card { background: #fff; }
+.prompt-card .cmd-head { border-bottom: 1px solid #e8eaed; }
+.prompt-card .cmd-head span { color: #5f6368; }
+.prompt-card pre { color: #3c4043; white-space: pre-wrap; }
+
 /* ---------- Galeria ---------- */
 .gallery-grid {
   display: grid; grid-template-columns: repeat(3, 1fr);

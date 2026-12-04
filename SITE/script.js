@@ -43,6 +43,24 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
+// ---------- Copiar comandos ----------
+document.querySelectorAll(".copy-btn").forEach(btn => {
+  btn.addEventListener("click", async e => {
+    e.stopPropagation();
+    const text = btn.closest(".cmd-card").querySelector("code").innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    btn.textContent = "copiado ✓";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = "copiar"; btn.classList.remove("copied"); }, 1800);
+  });
+});
+
 // ---------- Fallbacks de foto ----------
 document.querySelectorAll(".photo-slot img").forEach(img => {
   const mark = () => img.closest(".photo-slot").classList.add("no-photo");
