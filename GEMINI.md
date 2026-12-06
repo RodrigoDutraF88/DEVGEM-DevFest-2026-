@@ -5,7 +5,7 @@ Este repositório contém o site estático da oficina **DEVGEM: Do Zero ao Deplo
 O site é publicado no **Firebase Hosting** (ecossistema Google Cloud, Plano Spark gratuito).
 
 ## Configurações do Ambiente
-- **ID do Projeto (GCP / Firebase):** `SEU_PROJECT_ID` *(substitua pelo ID real criado no console do Firebase)*
+- **ID do Projeto (GCP / Firebase):** `devgem-67fef`
 - **Serviço de Hospedagem:** Firebase Hosting
 - **Diretório público:** `.` (raiz do repositório, contendo `index.html`)
 - **Arquivo de configuração:** `firebase.json`
@@ -17,4 +17,4 @@ O site é publicado no **Firebase Hosting** (ecossistema Google Cloud, Plano Spa
 ## Comando Oficial de Deploy
 Sempre utilize exatamente este comando para publicar alterações:
 ```bash
-firebase deploy --only hosting --project SEU_PROJECT_ID
+firebase deploy --only hosting --project devgem-67fef
